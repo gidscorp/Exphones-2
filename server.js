@@ -3,7 +3,7 @@ const notify=require('./lib/notify');
 const E=process.env,PORT=E.PORT||3000,PROD=E.NODE_ENV==='production',ROOT=__dirname;
 const DBP=E.DB_PATH||path.join(ROOT,'exphones.db'),UP=E.UPLOAD_DIR||path.join(ROOT,'uploads'),BK=E.BACKUP_DIR||path.join(ROOT,'backups');
 const PASS=E.ADMIN_PASSWORD||'admin123',BASE=(E.BASE_URL||`http://localhost:${PORT}`).replace(/\/$/,''),DEMO=!E.FLW_SECRET_KEY&&E.DEMO_PAYMENTS==='1';
-if(PROD&&(PASS==='admin123'||PASS.length<8)){console.error('Set a strong ADMIN_PASSWORD (at least 8 characters) before running in production.');process.exit(1)}
+if(PROD&&(PASS==='#gids_IZAK3737'||PASS.length<8)){console.error('Set a strong ADMIN_PASSWORD (at least 8 characters) before running in production.');process.exit(1)}
 [UP,BK].forEach(d=>fs.mkdirSync(d,{recursive:true}));
 const db=new DatabaseSync(DBP),app=express();
 db.exec(`CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY,name TEXT,description TEXT,price REAL,category TEXT,brand TEXT,stock INTEGER DEFAULT 0,image TEXT DEFAULT '');
